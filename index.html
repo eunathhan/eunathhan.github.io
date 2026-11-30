@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan Alves | Desenvolvedor de Sistemas</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--card:#0e121c;--line:#1e2636;--txt:#e6ebf5;--mut:#8d98ad;--ac:#38e1c6;--ac2:#6c8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(108,140,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(108,140,255,.05) 1px,transparent 1px);background-size:44px 44px}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;background:rgba(7,9,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;justify-content:space-between;align-items:center;min-height:60px;flex-wrap:wrap;gap:8px}
+.mono{font-family:'JetBrains Mono',monospace}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-right:16px}nav a:hover{color:var(--ac)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.15}
+header.w{padding-top:88px;padding-bottom:72px}
+.tag{color:var(--ac);font-size:13px}
+h1{font-size:clamp(38px,7vw,68px);margin:14px 0}
+h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:640px;color:var(--mut);font-size:18px}
+.btns{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);color:var(--txt);padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:500}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#04140f}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;transition:.2s}
+.card:hover{border-color:var(--ac2);transform:translateY(-3px)}
+.card h3{font-size:19px;margin:12px 0 8px}
+.card p,.mut{color:var(--mut);font-size:15px}
+.st{font:600 11px 'JetBrains Mono',monospace;padding:3px 9px;border-radius:99px;border:1px solid currentColor}
+.dev{color:var(--ac)}.plan{color:#a9b4ca}.done{color:var(--ac2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font:12px 'JetBrains Mono',monospace;background:#151b29;border-radius:5px;padding:4px 8px;color:#b9c6e0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{background:none;border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:7px 15px;cursor:pointer;font:inherit;font-size:14px}
+.filters button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.tl{border-left:2px solid var(--line);padding-left:22px}.tl article{margin-bottom:26px}.tl h3{font-size:18px}
+.tl small{color:var(--ac);font-family:'JetBrains Mono',monospace}
+footer{padding:30px 0;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.big{font:500 clamp(24px,3.6vw,34px)/1.3 'Space Grotesk',sans-serif;max-width:780px;margin-bottom:16px}.big em{font-style:normal;color:var(--ac)}
+.sub{font-size:20px;margin:34px 0 16px}.skills{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+@media(min-width:760px){.skills{grid-template-columns:1fr 1fr}.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:44px}}
+@media(max-width:759px){.skills{grid-template-columns:1fr}}
+.cols .sub{margin-top:0}.org{color:var(--mut);font:400 15px Inter,sans-serif}
+.badges{display:flex;gap:6px;flex-wrap:wrap}.priv{color:#f2c46d}.lock{border-style:dashed}.cat{display:block;color:var(--ac2);font-size:12px;margin-bottom:6px}
+.mail{margin-top:18px;color:var(--mut);font-size:14px;overflow-wrap:anywhere}.mail button{background:none;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:4px 10px;margin-left:8px;cursor:pointer}
+.repo{display:inline-block;margin-top:14px;color:var(--ac);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="w"><b class="mono">&lt;nathan.alves/&gt;</b><div><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a></div></div></nav>
+<header class="w">
+<div class="tag mono">&gt; desenvolvedor de sistemas · Brasil</div>
+<h1>Nathan Alves.<br><span>Do problema ao sistema.</span></h1>
+<p class="lead">Crio aplicações web e automações de processos e dados, com base prática em infraestrutura, redes e Linux.</p>
+<div class="btns"><a class="btn p" href="#projetos">Ver projetos</a><a class="btn" href="https://www.linkedin.com/in/nathan-alves-063a00334/">LinkedIn</a><a class="btn" href="https://github.com/eunathhan">GitHub</a></div>
+</header>
+<section id="sobre"><div class="w"><h2>Sobre</h2>
+<p class="big">Sou um desenvolvedor de sistemas focado em <em>entender a dor do cliente</em>.</p>
+<p class="lead">Antes do código, quero saber onde o processo trava, quem sofre com isso e o que precisa melhorar. A partir daí, construo sistemas, automações e integrações com IA. Minha experiência em infraestrutura de TI me ajuda a pensar também em onde e como a solução vai rodar.</p>
+<h3 class="sub">Habilidades</h3><div class="grid skills">
+<div class="card"><h3>Integração de IA e MCP</h3><p>Especialista em conectar IA a ferramentas, dados e processos do dia a dia.</p><div class="chips"><span>Integração de IA</span><span>MCP</span><span>Agentes</span><span>Claude Code</span></div></div>
+<div class="card"><h3>Desenvolvimento</h3><p>Aplicações web pensadas a partir do problema real.</p><div class="chips"><span>React</span><span>Vite</span><span>Front-end</span></div></div>
+<div class="card"><h3>Dados e automação</h3><p>Menos trabalho manual e informação organizada para decidir.</p><div class="chips"><span>Automação de processos</span><span>Gestão de dados</span><span>Dashboards</span></div></div>
+<div class="card"><h3>Infraestrutura</h3><p>Base para entender onde o sistema roda.</p><div class="chips"><span>Linux</span><span>Redes</span><span>Cisco R&amp;S</span><span>AD/GPO</span><span>Virtualização</span><span>Hardening</span><span>Zabbix</span></div></div>
+</div></div></section>
+<section id="projetos"><div class="w"><h2>Projetos</h2><div class="filters" id="f"></div><div class="grid" id="p"></div></div></section>
+<section id="trajetoria"><div class="w"><h2>Trajetória</h2><div class="cols"><div><h3 class="sub">Experiência</h3><div class="tl">
+<article><small>nov/2026 — atual</small><h3>Estagiário de Análise e Desenvolvimento de Sistemas<br><span class="org">Clube da Fala Oratória</span></h3><p class="mut">Desenvolvimento de sistemas com React e Vite e participação em discussões sobre automação de processos.</p></article>
+<article><small>mar/2021 — atual · Rio de Janeiro</small><h3>Profissional de TI<br><span class="org">Marinha do Brasil</span></h3><p class="mut">Infraestrutura, redes, Linux e suporte técnico: gestão de usuários, AD/GPO, virtualização, hardening e monitoramento com Zabbix. Desenvolvimento de ferramentas internas para gestão de dados e automação de rotinas.</p></article>
+</div></div><div><h3 class="sub">Formação</h3><div class="tl">
+<article><small>graduação</small><h3>Análise e Desenvolvimento de Sistemas<br><span class="org">UNINTER</span></h3></article>
+<article><small>2025</small><h3>Técnico por competência em TI<br><span class="org">UNICORPtec</span></h3><p class="mut">Infraestrutura, redes, sistemas operacionais, segurança da informação, hardware e suporte.</p></article>
+</div></div></div></div></section>
+<section id="contato"><div class="w"><h2>Vamos conversar?</h2><p class="lead">Aberto a conexões e conversas sobre tecnologia, sistemas e automação.</p>
+<div class="btns"><a class="btn p" href="https://www.linkedin.com/in/nathan-alves-063a00334/">Falar no LinkedIn</a><a class="btn" href="mailto:nathan.alves0811@gmail.com">Enviar e-mail</a><a class="btn" href="https://github.com/eunathhan">github.com/eunathhan</a></div><p class="mail mono">nathan.alves0811@gmail.com <button id="cp">Copiar</button></p></div></section>
+<footer><div class="w">© 2026 Nathan Alves</div></footer>
+<script>
+// Para editar: [nome, categoria, status, descrição, tecnologias/recursos, privado]
+// categoria: ia | saas | gestao | web | mb · status: done | dev | plan | "" (sem selo)
+const P=[
+["Work — Escritório de Agentes Digitais","ia","done","Escritório digital formado por agentes de IA.",["Agentes de IA"]],
+["Olbi — IA Pessoal","ia","done","Inteligência artificial pessoal.",["IA"]],
+["Galvão IA","ia","dev","Projeto de IA com um módulo idealizado para sugerir textos de posts em tempo real a partir de comentários.",["IA","Conteúdo"]],
+["Portal de aprovação de posts","saas","done","O cliente de uma agência vê as publicações em um visual de rede social, revisa e aprova.",["Web","Netlify"]],
+["Proposta Rastreada","saas","dev","Envia propostas em PDF por link, avisa quando são abertas e mostra o tempo de leitura por página.",["SaaS","Analytics","Dashboard"]],
+["App Financeiro","saas","plan","Reúne finanças da empresa e pessoais em um app para celular e PC.",["Web app","Finanças"]],
+["Vendas, catálogo e CRM","saas","plan","Organiza vendas, produtos e relacionamento com clientes de um pequeno negócio.",["CRM","Catálogo"]],
+["SISMOV-CFN","mb","dev","Sistema de critério de movimentação de pessoal em desenvolvimento para a Marinha do Brasil.",["Sistema interno"],1],
+["SISFORM","mb","done","Sistema de formulários do SISGEP.",["Formulários"],1],
+["SISFIN-CFN","mb","","Sistema de cálculo financeiro das movimentações de militares do CFN.",["Cálculo financeiro"],1],
+["Roteirizador logístico","gestao","dev","Sistema de roteirização desenvolvido em parceria, no qual construo o front-end.",["PostgreSQL","OSRM","Parceria"]],
+["Gestão de validade e estoque","gestao","plan","Controla validade e lotes, com visão de evoluir para estoque e WMS. Em parceria.",["Logística","Parceria"]],
+["Gestão de projetos pessoais","gestao","plan","Organiza projetos pessoais em um sistema próprio.",["Produtividade"]],
+["Roteirizador de Viagens","web","done","Reúne os horários da viagem em formato de app e abre cada rota no Google Maps.",["Web mobile","Google Maps"]],
+["Lista de compras","web","dev","Aplicação de estudo para montar uma lista e mantê-la salva no navegador.",["React","Vite","React Router","Styled Components","LocalStorage"]],
+["Organizador de compras do mês","web","plan","Ajuda a planejar as compras mensais.",["App"]]
+];
+const L={dev:"EM CONSTRUÇÃO",done:"PRONTO",plan:"PLANEJADO"},C={ia:"IA e agentes",saas:"Produtos e SaaS",gestao:"Gestão e logística",mb:"Marinha do Brasil",web:"Web e apps"},F={all:"Todos",...C};
+const links={};
+function draw(k){
+ document.getElementById('p').innerHTML=P.filter(x=>k=='all'||x[1]==k).map(([n,c,s,d,t,v])=>`<article class="card${v?' lock':''}"><div class="badges">${s?`<span class="st ${s}">${L[s]}</span>`:''}${v?'<span class="st priv">🔒 PRIVADO</span>':''}</div><h3>${n}</h3><small class="cat">${C[c]}</small><p>${d}</p><div class="chips">${t.map(c=>`<span>${c}</span>`).join('')}</div>${links[n]?`<a class="repo" href="${links[n]}" target="_blank" rel="noopener">Ver repositório →</a>`:''}</article>`).join('');
+ document.querySelectorAll('#f button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+}
+document.getElementById('f').innerHTML=Object.entries(F).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
+document.getElementById('f').onclick=e=>{if(e.target.dataset.k)draw(e.target.dataset.k)};
+draw('all');
+// Cards privados ganham link quando um repositório PÚBLICO com um destes nomes existir (ignora hífens e maiúsculas)
+const REPOS={"SISMOV-CFN":["sismov","sismovcfn"],"SISFORM":["sisform"],"SISFIN-CFN":["sisfin","sisfincfn"]};
+fetch('https://api.github.com/users/eunathhan/repos?per_page=100').then(r=>r.ok?r.json():[]).then(l=>{
+ for(const [n,a] of Object.entries(REPOS)){const r=l.find(x=>a.includes(x.name.toLowerCase().replace(/[-_]/g,'')));if(r)links[n]=r.html_url}
+ draw(document.querySelector('#f button[aria-pressed=true]').dataset.k);
+}).catch(()=>{});
+document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText('nathan.alves0811@gmail.com');e.target.textContent='Copiado'}catch(_){e.target.textContent='Selecione e copie'}};
+</script>
+</body></html>
