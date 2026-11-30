@@ -52,6 +52,7 @@ footer{padding:30px 0;color:var(--mut);font-size:13px;border-top:1px solid var(-
 .badges{display:flex;gap:6px;flex-wrap:wrap}.priv{color:#f2c46d}.lock{border-style:dashed}.cat{display:block;color:var(--ac2);font-size:12px;margin-bottom:6px}
 .mail{margin-top:18px;color:var(--mut);font-size:14px;overflow-wrap:anywhere}.mail button{background:none;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:4px 10px;margin-left:8px;cursor:pointer}
 .repo{display:inline-block;margin-top:14px;color:var(--ac);font-size:14px}
+.ico{width:34px;height:34px;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -66,10 +67,10 @@ footer{padding:30px 0;color:var(--mut);font-size:13px;border-top:1px solid var(-
 <p class="big">Sou um desenvolvedor de sistemas focado em <em>entender a dor do cliente</em>.</p>
 <p class="lead">Antes do código, quero saber onde o processo trava, quem sofre com isso e o que precisa melhorar. A partir daí, construo sistemas, automações e integrações com IA. Minha experiência em infraestrutura de TI me ajuda a pensar também em onde e como a solução vai rodar.</p>
 <h3 class="sub">Habilidades</h3><div class="grid skills">
-<div class="card"><h3>Integração de IA e MCP</h3><p>Especialista em conectar IA a ferramentas, dados e processos do dia a dia.</p><div class="chips"><span>Integração de IA</span><span>MCP</span><span>Agentes</span><span>Claude Code</span></div></div>
-<div class="card"><h3>Desenvolvimento</h3><p>Aplicações web pensadas a partir do problema real.</p><div class="chips"><span>React</span><span>Vite</span><span>Front-end</span></div></div>
-<div class="card"><h3>Dados e automação</h3><p>Menos trabalho manual e informação organizada para decidir.</p><div class="chips"><span>Automação de processos</span><span>Gestão de dados</span><span>Dashboards</span></div></div>
-<div class="card"><h3>Infraestrutura</h3><p>Base para entender onde o sistema roda.</p><div class="chips"><span>Linux</span><span>Redes</span><span>Cisco R&amp;S</span><span>AD/GPO</span><span>Virtualização</span><span>Hardening</span><span>Zabbix</span></div></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><h3>Integração de IA e MCP</h3><p>Especialista em conectar IA a ferramentas, dados e processos do dia a dia.</p><div class="chips"><span>Integração de IA</span><span>MCP</span><span>Agentes</span><span>Claude Code</span></div></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>Desenvolvimento</h3><p>Aplicações web pensadas a partir do problema real.</p><div class="chips"><span>React</span><span>Vite</span><span>Front-end</span></div></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><h3>Dados e automação</h3><p>Menos trabalho manual e informação organizada para decidir.</p><div class="chips"><span>Automação de processos</span><span>Gestão de dados</span><span>Dashboards</span></div></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/></svg><h3>Infraestrutura</h3><p>Base para entender onde o sistema roda.</p><div class="chips"><span>Linux</span><span>Redes</span><span>Cisco R&amp;S</span><span>AD/GPO</span><span>Virtualização</span><span>Hardening</span><span>Zabbix</span></div></div>
 </div></div></section>
 <section id="projetos"><div class="w"><h2>Projetos</h2><div class="filters" id="f"></div><div class="grid" id="p"></div></div></section>
 <section id="trajetoria"><div class="w"><h2>Trajetória</h2><div class="cols"><div><h3 class="sub">Experiência</h3><div class="tl">
@@ -106,7 +107,7 @@ const P=[
 const L={dev:"EM CONSTRUÇÃO",done:"PRONTO",plan:"PLANEJADO"},C={ia:"IA e agentes",saas:"Produtos e SaaS",gestao:"Gestão e logística",mb:"Marinha do Brasil",web:"Web e apps"},F={all:"Todos",...C};
 const links={};
 function draw(k){
- document.getElementById('p').innerHTML=P.filter(x=>k=='all'||x[1]==k).map(([n,c,s,d,t,v])=>`<article class="card${v?' lock':''}"><div class="badges">${s?`<span class="st ${s}">${L[s]}</span>`:''}${v?'<span class="st priv">🔒 PRIVADO</span>':''}</div><h3>${n}</h3><small class="cat">${C[c]}</small><p>${d}</p><div class="chips">${t.map(c=>`<span>${c}</span>`).join('')}</div>${links[n]?`<a class="repo" href="${links[n]}" target="_blank" rel="noopener">Ver repositório →</a>`:''}</article>`).join('');
+ document.getElementById('p').innerHTML=P.filter(x=>k=='all'||x[1]==k).sort((a,b)=>(b[5]||0)-(a[5]||0)).map(([n,c,s,d,t,v])=>`<article class="card${v?' lock':''}"><div class="badges">${s?`<span class="st ${s}">${L[s]}</span>`:''}${v?'<span class="st priv">🔒 PRIVADO</span>':''}</div><h3>${n}</h3><small class="cat">${C[c]}</small><p>${d}</p><div class="chips">${t.map(c=>`<span>${c}</span>`).join('')}</div>${links[n]?`<a class="repo" href="${links[n]}" target="_blank" rel="noopener">Ver repositório →</a>`:''}</article>`).join('');
  document.querySelectorAll('#f button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
 }
 document.getElementById('f').innerHTML=Object.entries(F).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
