@@ -106,8 +106,10 @@ const P=[
 ];
 const L={dev:"EM CONSTRUÇÃO",done:"PRONTO",plan:"PLANEJADO"},C={ia:"IA e agentes",saas:"Produtos e SaaS",gestao:"Gestão e logística",mb:"Marinha do Brasil",web:"Web e apps"},F={all:"Todos",...C};
 const links={};
+// Sites publicados de cada projeto
+const SITES={"Work — Escritório de Agentes Digitais":"https://eunathhan.github.io/work/","Olbi — IA Pessoal":"https://eunathhan.github.io/olbi-releases/"};
 function draw(k){
- document.getElementById('p').innerHTML=P.filter(x=>k=='all'||x[1]==k).sort((a,b)=>(b[5]||0)-(a[5]||0)).map(([n,c,s,d,t,v])=>`<article class="card${v?' lock':''}"><div class="badges">${s?`<span class="st ${s}">${L[s]}</span>`:''}${v?'<span class="st priv">🔒 PRIVADO</span>':''}</div><h3>${n}</h3><small class="cat">${C[c]}</small><p>${d}</p><div class="chips">${t.map(c=>`<span>${c}</span>`).join('')}</div>${links[n]?`<a class="repo" href="${links[n]}" target="_blank" rel="noopener">Ver repositório →</a>`:''}</article>`).join('');
+ document.getElementById('p').innerHTML=P.filter(x=>k=='all'||x[1]==k).sort((a,b)=>(b[5]||0)-(a[5]||0)).map(([n,c,s,d,t,v])=>`<article class="card${v?' lock':''}"><div class="badges">${s?`<span class="st ${s}">${L[s]}</span>`:''}${v?'<span class="st priv">🔒 PRIVADO</span>':''}</div><h3>${n}</h3><small class="cat">${C[c]}</small><p>${d}</p><div class="chips">${t.map(c=>`<span>${c}</span>`).join('')}</div>${SITES[n]?`<a class="repo" href="${SITES[n]}" target="_blank" rel="noopener">Acessar projeto →</a>`:''}${links[n]?`<a class="repo" href="${links[n]}" target="_blank" rel="noopener">Ver repositório →</a>`:''}</article>`).join('');
  document.querySelectorAll('#f button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
 }
 document.getElementById('f').innerHTML=Object.entries(F).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
